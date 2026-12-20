@@ -767,6 +767,7 @@ mgk_64_kleaf_device_modules = [
     "//kernel_device_modules-{}/drivers/gpu/drm/panel:rt4831a".format(kernel_version),
     "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-hx83112b-auo-cmd-60hz-rt5081".format(kernel_version),
     "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-hx83112b-auo-vdo-60hz-rt5081".format(kernel_version),
+    "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-itel-ft8057s-dpt-ctc-vdo-120hz".format(kernel_version),
     "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-nt35521_hd_dsi_vdo_truly_rt5081".format(kernel_version),
     "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-nt35695b-auo-vdo".format(kernel_version),
     "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-sc-nt36672c-vdo-90hz-6382".format(kernel_version),

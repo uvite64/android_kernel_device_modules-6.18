@@ -14,8 +14,7 @@ load(":kernel/kleaf/soc/mt6789_modules.bzl",
 )
 
 _s666ln_board_modules = {
-    # Board drivers (panel, touch, charger, haptic, audio) are added as
-    # they are ported from the 6.12 RS4 module tree.
+    "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-itel-ft8057s-dpt-ctc-vdo-120hz".format(kernel_version): True,
 }
 
 s666ln_runtime_modules = {}
