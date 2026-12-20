@@ -56,7 +56,7 @@ class RuntimeContract(unittest.TestCase):
 
     def test_s666ln_all_variants(self):
         overlays = (
-            "entry_level_legacy.config mtk_6.18_oot.config transsion_common.config "
+            "entry_level.config mtk_6.18_oot.config transsion_common.config "
             "soc/mt6789.config devices/s666ln.config"
         )
         for variant in ("user", "userdebug", "eng"):
@@ -68,7 +68,7 @@ class RuntimeContract(unittest.TestCase):
                     if "mt6789" in socs.split()
                 )
                 self.assertEqual(actual, set(env["DEVICE_MODULES"]["s666ln"]))
-                self.assertEqual(len(actual), 325)
+                self.assertEqual(len(actual), 331)
 
     def test_wrong_package_same_basename(self):
         with self.assertRaisesRegex(ValueError, "//wrong/package:gt9916_common"):

@@ -21,6 +21,9 @@ _s666ln_board_modules = {
     "//kernel_device_modules-{}/drivers/power/supply:sc8548_charger".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:rs4_rfc_ta".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:sgm41516d".format(kernel_version): True,
+    "//vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w_jm/drivers/gpu/arm/midgard:mali_kbase_mt6789_a16w_jm": True,
+    "//vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w_jm/drivers/base/arm:mali_mgm_mt6789_a16w_jm": True,
+    "//vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w_jm/drivers/base/arm:mali_prot_alloc_mt6789_a16w_jm": True,
 }
 
 s666ln_runtime_modules = {}
