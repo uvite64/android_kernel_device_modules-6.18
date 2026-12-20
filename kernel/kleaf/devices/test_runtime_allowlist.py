@@ -68,7 +68,7 @@ class RuntimeContract(unittest.TestCase):
                     if "mt6789" in socs.split()
                 )
                 self.assertEqual(actual, set(env["DEVICE_MODULES"]["s666ln"]))
-                self.assertEqual(len(actual), 324)
+                self.assertEqual(len(actual), 325)
 
     def test_wrong_package_same_basename(self):
         with self.assertRaisesRegex(ValueError, "//wrong/package:gt9916_common"):

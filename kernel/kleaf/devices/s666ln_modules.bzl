@@ -20,6 +20,7 @@ _s666ln_board_modules = {
     "//kernel_device_modules-{}/drivers/power/supply:sc8950".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:sc8548_charger".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:rs4_rfc_ta".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/power/supply:sgm41516d".format(kernel_version): True,
 }
 
 s666ln_runtime_modules = {}

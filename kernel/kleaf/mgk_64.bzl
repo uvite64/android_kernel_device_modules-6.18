@@ -1098,6 +1098,7 @@ mgk_64_kleaf_device_modules = [
     "//kernel_device_modules-{}/drivers/power/supply:sc8950".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:sc8548_charger".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:rs4_rfc_ta".format(kernel_version),
+    "//kernel_device_modules-{}/drivers/power/supply:sgm41516d".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:tc_temp_forecast".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:tc_otg_ctrl".format(kernel_version),
     "//kernel_device_modules-{}/drivers/power/supply:tc_port_corrosion_prevention".format(kernel_version),
