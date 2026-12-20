@@ -30,8 +30,9 @@ def run(device="x6871", platform="mt6895", variant="user", overlays=OVERLAYS, ex
     )
     for name in (
         "gki_modules_6.18.bzl", "mgk_modules.bzl", "transsion_common_modules.bzl",
-        "soc/mt6895_modules.bzl", "devices/x6871_modules.bzl", "devices/registry.bzl",
-        "mgk_64.bzl",
+        "soc/mt6895_modules.bzl", "soc/mt6789_modules.bzl",
+        "devices/x6871_modules.bzl", "devices/s666ln_modules.bzl",
+        "devices/registry.bzl", "mgk_64.bzl",
     ):
         if name == "mgk_64.bzl" and extra:
             env["DEVICE_MODULES"]["x6871"][extra] = True
@@ -52,6 +53,22 @@ class RuntimeContract(unittest.TestCase):
                 )
                 self.assertEqual(actual, set(env["DEVICE_MODULES"]["x6871"]))
                 self.assertEqual(len(actual), 413)
+
+    def test_s666ln_all_variants(self):
+        overlays = (
+            "entry_level_legacy.config mtk_6.18_oot.config transsion_common.config "
+            "soc/mt6789.config devices/s666ln.config"
+        )
+        for variant in ("user", "userdebug", "eng"):
+            with self.subTest(variant=variant):
+                env = run(device="s666ln", platform="mt6789", variant=variant, overlays=overlays)
+                actual = set(env["mgk_64_kleaf_modules"] + env["mgk_64_kleaf_device_modules"])
+                actual.update(
+                    m for m, socs in env["mgk_64_kleaf_platform_modules"].items()
+                    if "mt6789" in socs.split()
+                )
+                self.assertEqual(actual, set(env["DEVICE_MODULES"]["s666ln"]))
+                self.assertEqual(len(actual), 315)
 
     def test_wrong_package_same_basename(self):
         with self.assertRaisesRegex(ValueError, "//wrong/package:gt9916_common"):

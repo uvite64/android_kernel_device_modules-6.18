@@ -1368,7 +1368,7 @@ mgk_64_kleaf_platform_modules = {
     "//kernel_device_modules-{}/drivers/misc/mediatek/flashlight/v4l2:ocp81375_v4l2".format(kernel_version): "mt6895",
     "//kernel_device_modules-{}/drivers/misc/mediatek/flashlight/v4l2:sgm37864_v4l2".format(kernel_version): "mt6895",
     "//kernel_device_modules-{}/drivers/misc/mediatek/tran_lra/richtap_haptic_hv:tran_richtap_haptic_hv".format(kernel_version): "mt6895",
-    "//kernel_device_modules-{}/drivers/input/touchscreen/transsion/core:adaptive-ts".format(kernel_version): "mt6895",
+    "//kernel_device_modules-{}/drivers/input/touchscreen/transsion/core:adaptive-ts".format(kernel_version): "mt6895 mt6789",
     "//kernel_device_modules-{}/drivers/input/touchscreen/transsion/vendor/goodix/gt9916_common:gt9916_common".format(kernel_version): "mt6895",
     "//kernel_device_modules-{}/drivers/misc/mediatek/lens/vcm/v4l2/aw8601af:aw8601af".format(kernel_version): "mt6895",
     "//kernel_device_modules-{}/sound/soc/transsion/fs1599:snd-soc-fs1599".format(kernel_version): "mt6895",
@@ -1686,8 +1686,8 @@ mgk_64_kleaf_platform_modules = {
     "//kernel_device_modules-{}/sound/soc/mediatek/mt6895:mt6895-mt6368".format(kernel_version): "mt6895",
 
     # Transsion audio + hiber (dari donor mt6897, GPL-2.0). PLAN.md 5.2.
-    "//kernel_device_modules-{}/sound/soc/transsion/elliptic:elliptic-ultrasound".format(kernel_version): "mt6895",
-    "//kernel_device_modules-{}/sound/soc/transsion/tran_audio_control:tran_audio_control".format(kernel_version): "mt6895",
+    "//kernel_device_modules-{}/sound/soc/transsion/elliptic:elliptic-ultrasound".format(kernel_version): "mt6895 mt6789",
+    "//kernel_device_modules-{}/sound/soc/transsion/tran_audio_control:tran_audio_control".format(kernel_version): "mt6895 mt6789",
     "//kernel_device_modules-{}/sound/soc/transsion/splitswitch:splitswitch-gpio".format(kernel_version): "mt6895",
     "//kernel_device_modules-{}/drivers/misc/hiber:hiber".format(kernel_version): "mt6895",
 
@@ -4854,6 +4854,7 @@ def get_overlay_modules_list():
         mgk_64_kleaf_device_modules.append("//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr_legacy_v1:mtk_cm_mgr_legacy_v1".format(kernel_version))
         mgk_64_kleaf_device_modules.append("//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr_legacy_v1:mtk_cm_ipi_legacy_v1".format(kernel_version))
         mgk_64_kleaf_platform_modules.update({"//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr_legacy_v1:mtk_cm_mgr_mt6895".format(kernel_version): "mt6895"})
+        mgk_64_kleaf_platform_modules.update({"//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr_legacy_v1:mtk_cm_mgr_mt6789".format(kernel_version): "mt6789"})
 
         mgk_64_kleaf_device_modules.append("//kernel_device_modules-{}/drivers/misc/mediatek/lpm_legacy:mtk-lpm-legacy".format(kernel_version))
         mgk_64_kleaf_device_modules.append("//kernel_device_modules-{}/drivers/misc/mediatek/lpm_legacy/modules/debug:mtk-lpm-dbg-common-v1-legacy".format(kernel_version))
