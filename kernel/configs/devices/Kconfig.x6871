@@ -1,15 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Board-specific Kconfig options for Infinix GT 20 Pro (X6871 / MT6895).
 
-config SND_SOC_FS1599
-	tristate "FourSemi FS1599 speaker amplifier"
-	depends on I2C && SND_SOC
-	help
-	  Enable the FourSemi FS1599 amplifier and its speaker controls
-	  in Transsion audio control. Select M for module builds shipping
-	  the amplifier as a separate ASoC codec module.
-	  Leave this disabled on boards without the amplifier.
-
 config USB_SWITCH_ET7480
 	bool "ET7480 external jack detection callback"
 	depends on SND_SOC_MT6368_ACCDET

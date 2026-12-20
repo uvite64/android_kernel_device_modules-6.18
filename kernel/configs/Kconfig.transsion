@@ -1,6 +1,24 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Common Transsion kernel options shared across MediaTek-based Transsion devices.
 
+config TRAN_FP_DRV_MODE_SPI
+	bool "Use the MediaTek SPI clock API for Transsion fingerprint"
+	depends on SPI
+	help
+	  Use the MediaTek SPI controller's clock helpers in the Transsion
+	  fingerprint driver rather than controlling its clocks directly.
+	  Also use the SPI device reference helper for sensor transfers.
+	  Enable this on Transsion boards with SPI fingerprint sensors.
+
+config SND_SOC_FS1599
+	tristate "FourSemi FS1599 speaker amplifier"
+	depends on I2C && SND_SOC
+	help
+	  Enable the FourSemi FS1599 amplifier and its speaker controls
+	  in Transsion audio control. Select M for module builds shipping
+	  the amplifier as a separate ASoC codec module.
+	  Leave this disabled on boards without the amplifier.
+
 config TC_CLASS_SUPPORT
 	tristate "Transsion charger common class"
 	depends on POWER_SUPPLY
