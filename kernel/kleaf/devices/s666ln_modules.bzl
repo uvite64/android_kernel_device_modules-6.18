@@ -17,6 +17,9 @@ _s666ln_board_modules = {
     "//kernel_device_modules-{}/drivers/gpu/drm/panel:panel-itel-ft8057s-dpt-ctc-vdo-120hz".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/input/touchscreen/focaltech_ft8057s_rs4:focaltech_ft8057s_rs4".format(kernel_version): True,
     "//kernel_device_modules-{}/sound/soc/transsion/fs1599:snd-soc-fs1599".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/power/supply:sc8950".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/power/supply:sc8548_charger".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/power/supply:rs4_rfc_ta".format(kernel_version): True,
 }
 
 s666ln_runtime_modules = {}
