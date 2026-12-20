@@ -129,7 +129,6 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/misc/mediatek/lens/vcm/proprietary/sub2:sub2af".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/lens/vcm/proprietary/sub:subaf".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/log_store:log_store".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/misc/mediatek/lpm:mtk-lpm".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/masp:sec".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/mcupm/v2:mcupm".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/mddp:mddp".format(kernel_version): True,
@@ -286,4 +285,8 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr_legacy_v1:mtk_cm_mgr_legacy_v1".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr_legacy_v1:mtk_cm_ipi_legacy_v1".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr_legacy_v1:mtk_cm_mgr_mt6789".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/misc/mediatek/lpm_legacy/modules/debug/k6789:mtk-lpm-dbg-mt6789-legacy".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/misc/mediatek/lpm_legacy/modules/debug:mtk-lpm-dbg-common-v1-legacy".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/misc/mediatek/lpm_legacy/modules/platform/v1:mtk-lpm-plat-v1-legacy".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/misc/mediatek/lpm_legacy:mtk-lpm-legacy".format(kernel_version): True,
 }
