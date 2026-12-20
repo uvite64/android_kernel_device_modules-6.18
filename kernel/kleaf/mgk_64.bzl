@@ -849,6 +849,7 @@ mgk_64_kleaf_device_modules = [
     "//kernel_device_modules-{}/drivers/input/touchscreen/NT36532:nt36532".format(kernel_version),
     "//kernel_device_modules-{}/drivers/input/touchscreen/tui_common:tui-common".format(kernel_version),
     "//kernel_device_modules-{}/drivers/input/touchscreen/ts_scp:ts_scp_common".format(kernel_version),
+    "//kernel_device_modules-{}/drivers/input/touchscreen/focaltech_ft8057s_rs4:focaltech_ft8057s_rs4".format(kernel_version),
     "//kernel_device_modules-{}/drivers/input/keyboard:mtk-pmic-keys".format(kernel_version),
     "//kernel_device_modules-{}/drivers/input/touchscreen/NT36672C_I2C:nt36672c_i2c".format(kernel_version),
     "//kernel_device_modules-{}/drivers/interconnect/mediatek:mtk-emi".format(kernel_version),
