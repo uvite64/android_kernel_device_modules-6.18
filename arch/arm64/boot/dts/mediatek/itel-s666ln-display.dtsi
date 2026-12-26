@@ -1,0 +1,169 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * itel RS4 (S666LN) display, backlight and touch.
+ *
+ * LK looks up the lcm_rst_* and lcd_bias_* nodes by name, keep them.
+ */
+
+&pio {
+	lcm_pins_rst_low: lcm_rst_out0_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO85__FUNC_GPIO85>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+
+	lcm_pins_rst_high: lcm_rst_out1_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO85__FUNC_GPIO85>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	lcm_pins_enp_low: lcd_bias_enp0_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO55__FUNC_GPIO55>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+
+	lcm_pins_enp_high: lcd_bias_enp1_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO55__FUNC_GPIO55>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	lcm_pins_enn_low: lcd_bias_enn0_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+
+	lcm_pins_enn_high: lcd_bias_enn1_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	lcm_pins_te: lcm_dsi_te {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO83__FUNC_DSI_TE>;
+		};
+	};
+
+	lcm_pins_default: dispdefault {
+	};
+};
+
+&mtkfb {
+	pinctrl-names = "dispdefault",
+			"lcm_rst_out0_gpio", "lcm_rst_out1_gpio",
+			"lcd_bias_enp0_gpio", "lcd_bias_enp1_gpio",
+			"lcd_bias_enn0_gpio", "lcd_bias_enn1_gpio";
+	pinctrl-0 = <&lcm_pins_default>;
+	pinctrl-1 = <&lcm_pins_rst_low>;
+	pinctrl-2 = <&lcm_pins_rst_high>;
+	pinctrl-3 = <&lcm_pins_enp_low>;
+	pinctrl-4 = <&lcm_pins_enp_high>;
+	pinctrl-5 = <&lcm_pins_enn_low>;
+	pinctrl-6 = <&lcm_pins_enn_high>;
+	status = "okay";
+};
+
+&dispsys_config {
+	pinctrl-names = "lcm_rst_out1_gpio", "lcm_rst_out0_gpio",
+			"mode_te_te";
+	pinctrl-0 = <&lcm_pins_rst_high>;
+	pinctrl-1 = <&lcm_pins_rst_low>;
+	pinctrl-2 = <&lcm_pins_te>;
+	status = "okay";
+};
+
+&dsi_te {
+	interrupt-parent = <&pio>;
+	interrupts = <83 IRQ_TYPE_EDGE_RISING>;
+	status = "okay";
+};
+
+&dsi0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	panel1@0 {
+		compatible = "ft8057s,hdp,dsi,vdo,dpt,ctc,120hz,s666ln";
+		reg = <0>;
+		reset-gpios = <&pio 85 0>;
+		/* positive rail, negative rail */
+		bias-gpios = <&pio 55 0>, <&pio 54 0>;
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+
+	ports {
+		port {
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
+};
+
+&mtk_leds {
+	compatible = "mediatek,disp-leds";
+
+	backlight {
+		led-mode = <4>;
+		gate-enable = <1>;
+		pwm-config = <0 1 0 0 0>;
+		max-brightness = <4095>;
+		max-hw-brightness = <4095>;
+	};
+};
+
+&i2c5 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	lcd_bias: i2c_lcd_bias@3e {
+		compatible = "mediatek,i2c_lcd_bias";
+		reg = <0x3e>;
+		status = "okay";
+	};
+};
+
+&touch {
+	interrupt-parent = <&pio>;
+	interrupts = <9 IRQ_TYPE_LEVEL_LOW>;
+	status = "okay";
+};
+
+&spi0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	touch@0 {
+		compatible = "focaltech,fts";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+		focaltech,irq-gpio = <&pio 9 0>;
+		focaltech,reset-gpio = <&pio 152 0>;
+		focaltech,max-touch-number = <5>;
+		focaltech,display-coords = <0 0 5759 12895>;
+		focaltech,fw-three-in-one = <1>;
+		status = "okay";
+	};
+};

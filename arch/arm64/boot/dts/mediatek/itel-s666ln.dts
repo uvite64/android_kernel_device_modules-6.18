@@ -1,0 +1,302 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * itel RS4 (S666LN), MediaTek MT6789.
+ *
+ * Board overlay for mt6789.dtb. Wiring and limits come from the stock
+ * V1661 DTB and DTBO.
+ */
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/iio/mt635x-auxadc.h>
+#include <dt-bindings/input/linux-event-codes.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/phy/phy.h>
+#include <dt-bindings/pinctrl/mt6789-pinfunc.h>
+#include <dt-bindings/power/mtk-charger.h>
+
+#include "mediatek/itel-s666ln-gpio-init.dtsi"
+#include "mediatek/itel-s666ln-display.dtsi"
+#include "mediatek/itel-s666ln-camera.dtsi"
+#include "mediatek/itel-s666ln-charger.dtsi"
+#include "mediatek/itel-s666ln-battery.dtsi"
+
+/*
+ * The stock LK stores the shared memory it carved out in
+ * sspm_res_ram_start, using the 5.10 spelling.
+ */
+&sspm {
+	sspm_res_ram_start = <0x0>;
+	sspm_res_ram_size = <0x110000>;
+};
+
+/* Stock keeps this rail on at all times */
+&mt6358_vemc_reg {
+	regulator-always-on;
+};
+
+&mmc1 {
+	cd-gpios = <&pio 7 GPIO_ACTIVE_HIGH>;
+};
+
+&keypad {
+	mediatek,key-debounce-ms = <1024>;
+	mediatek,sw-pwrkey = <KEY_POWER>;
+	mediatek,hw-pwrkey = <8>;
+	mediatek,use-extend-type = <0>;
+	mediatek,hw-map-num = <72>;
+	mediatek,hw-init-map = <KEY_VOLUMEDOWN KEY_VOLUMEUP
+				0 0 0 0 0 0 0 0 0 0 0 0 0 0
+				0 0 0 0 0 0 0 0 0 0 0 0 0 0
+				0 0 0 0 0 0 0 0 0 0 0 0 0 0
+				0 0 0 0 0 0 0 0 0 0 0 0 0 0
+				0 0 0 0 0 0 0 0 0 0 0 0 0 0>;
+	mediatek,pwrkey-eint-gpio = <0>;
+	mediatek,pwkey-gpio-din = <0>;
+	mediatek,hw-dl-key0 = <1>;
+	mediatek,hw-dl-key1 = <0>;
+	mediatek,hw-dl-key2 = <8>;
+	mediatek,hw-recovery-key = <1>;
+	mediatek,hw-factory-key = <0>;
+	status = "okay";
+};
+
+&u2port0 {
+	mediatek,eye-vrt = <5>;
+	mediatek,eye-term = <5>;
+	mediatek,rev6 = <1>;
+	mediatek,eye-vrt-host = <5>;
+	mediatek,eye-term-host = <5>;
+	mediatek,rev6-host = <1>;
+};
+
+&regulator_vibrator {
+	min-volt = <3000000>;
+	max-volt = <3200000>;
+};
+
+/* SIM */
+&gpio_usage_mapping {
+	GPIO-SIM1-HOT-PLUG = <&pio 23 0>;
+	GPIO-SIM1-SCLK = <&pio 77 0>;
+	GPIO-SIM1-SRST = <&pio 78 0>;
+	GPIO-SIM1-SIO = <&pio 79 0>;
+	GPIO-SIM2-SCLK = <&pio 80 0>;
+	GPIO-SIM2-SRST = <&pio 81 0>;
+	GPIO-SIM2-SIO = <&pio 82 0>;
+};
+
+&md1_sim1_hot_plug_eint {
+	compatible = "mediatek,md1_sim1_hot_plug_eint-eint";
+	interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+	debounce = <0 10000>;
+	dedicated = <0 0>;
+	src-pin = <0 1>;
+	sockettype = <0 0>;
+	status = "okay";
+};
+
+/* GNSS and FM */
+&pio {
+	gps_pins_default: gps_default {
+	};
+
+	gps_l1_lna_pins_ol: gps_l1_lna@0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO25__FUNC_GPIO25>;
+			output-low;
+		};
+	};
+
+	gps_l1_lna_pins_dsp_ctrl: gps_l1_lna@1 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO25__FUNC_GPS_L1_ELNA_EN>;
+		};
+	};
+
+	gps_l1_lna_pins_oh: gps_l1_lna@2 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO25__FUNC_GPIO25>;
+			output-high;
+		};
+	};
+
+	gps_l5_lna_pins_ol: gps_l5_lna@0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO26__FUNC_GPIO26>;
+			output-low;
+		};
+	};
+
+	gps_l5_lna_pins_dsp_ctrl: gps_l5_lna@1 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO26__FUNC_GPS_L5_ELNA_EN>;
+		};
+	};
+
+	gps_l5_lna_pins_oh: gps_l5_lna@2 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO26__FUNC_GPIO26>;
+			output-high;
+		};
+	};
+
+	fmradio {
+		compatible = "mediatek,fmradio";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		status = "okay";
+	};
+};
+
+/*
+ * The stock overlay also lists two FM states on GPIO155. That pin resets
+ * the haptic driver and nothing in the GNSS code asks for them.
+ */
+&gps {
+	pinctrl-names = "default",
+			"gps_l1_lna_disable",
+			"gps_l1_lna_dsp_ctrl",
+			"gps_l1_lna_enable",
+			"gps_l5_lna_disable",
+			"gps_l5_lna_dsp_ctrl",
+			"gps_l5_lna_enable";
+	pinctrl-0 = <&gps_pins_default>;
+	pinctrl-1 = <&gps_l1_lna_pins_ol>;
+	pinctrl-2 = <&gps_l1_lna_pins_dsp_ctrl>;
+	pinctrl-3 = <&gps_l1_lna_pins_oh>;
+	pinctrl-4 = <&gps_l5_lna_pins_ol>;
+	pinctrl-5 = <&gps_l5_lna_pins_dsp_ctrl>;
+	pinctrl-6 = <&gps_l5_lna_pins_oh>;
+	status = "okay";
+};
+
+/* Speakers: two FS1599 amplifiers, or one RT5512 on other board variants */
+&i2c4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	fs1599_l: amplifier@34 {
+		compatible = "foursemi,fs15xx";
+		reg = <0x34>;
+		status = "okay";
+	};
+};
+
+&i2c7 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	fs1599_r: amplifier@35 {
+		compatible = "foursemi,fs15xx";
+		reg = <0x35>;
+		status = "okay";
+	};
+};
+
+&i2c6 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	rt5512: amplifier@5c {
+		compatible = "richtek,rt5512";
+		#sound-dai-cells = <0>;
+		reg = <0x5c>;
+		sound-name-prefix = "Left";
+		status = "okay";
+	};
+};
+
+&sound {
+	mediatek,spk-i2s = <3 0>;
+
+	mediatek,speaker-codec {
+		sound-dai = <&rt5512>;
+	};
+};
+
+/* Fingerprint: Goodix or Chipone sensor behind one driver */
+&pio {
+	fp_pins_default: fingerprint_default {
+	};
+
+	fp_pins_irq: gpio13_eint {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO13__FUNC_GPIO13>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+
+	fp_pins_irq_pull_down: gpio13_eint_pull_down {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO13__FUNC_GPIO13>;
+			slew-rate = <0>;
+			bias-pull-down = <0>;
+			output-low;
+		};
+	};
+
+	fp_pins_rst_high: rst_out_one {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO6__FUNC_GPIO6>;
+			slew-rate = <1>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	fp_pins_rst_low: rst_out_zero {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO6__FUNC_GPIO6>;
+			slew-rate = <1>;
+			bias-disable;
+			output-low;
+		};
+	};
+
+	fp_pins_spi: spimode_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO34__FUNC_SPI1_CLK>,
+				 <PINMUX_GPIO35__FUNC_SPI1_CSB>,
+				 <PINMUX_GPIO36__FUNC_SPI1_MO>,
+				 <PINMUX_GPIO37__FUNC_SPI1_MI>;
+		};
+	};
+};
+
+&spi1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	fingerprint@0 {
+		compatible = "tran_fp";
+		reg = <0>;
+		spi-max-frequency = <27000000>;
+		interrupt-parent = <&pio>;
+		interrupts = <13 IRQ_TYPE_EDGE_RISING 13 0>;
+		debounce = <13 0>;
+		irq-gpio = <13>;
+		irq-gpio-std = <&pio 13 0>;
+		reset-gpio = <6>;
+		reset-gpio-std = <&pio 6 0>;
+		tran,gpio_pwr = <65>;
+		tran,gpio_pwr-std = <&pio 65 0>;
+		goodix;
+		chipone;
+		pinctrl-names = "tran_fp_default",
+				"tran_fp_pin_irq",
+				"tran_fp_irq_pull_down",
+				"tran_fp_reset_high",
+				"tran_fp_reset_low",
+				"tran_fp_spi_default";
+		pinctrl-0 = <&fp_pins_default>;
+		pinctrl-1 = <&fp_pins_irq>;
+		pinctrl-2 = <&fp_pins_irq_pull_down>;
+		pinctrl-3 = <&fp_pins_rst_high>;
+		pinctrl-4 = <&fp_pins_rst_low>;
+		pinctrl-5 = <&fp_pins_spi>;
+		status = "okay";
+	};
+};
