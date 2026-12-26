@@ -1966,6 +1966,8 @@ static int mtk_bm_probe(struct platform_device *pdev)
 
 	psy = devm_power_supply_get_by_reference(&pdev->dev,
 								 "gauge1");
+	if (!psy)
+		return -EPROBE_DEFER;
 
 	if (psy == NULL || IS_ERR(psy)) {
 		pr_err("[%s]can not get gauge1 psy\n", __func__);
