@@ -104,8 +104,15 @@
 	status = "okay";
 };
 
-&battery_manager {
-	charger = <&sc8950>;
+/*
+ * LK also applies this overlay to its own device tree, which has no
+ * battery_manager label. One unknown label makes it drop the whole overlay,
+ * and with it the key codes that open fastboot and recovery.
+ */
+&pwrap {
+	battery-manager {
+		charger = <&sc8950>;
+	};
 };
 
 &pmic {
