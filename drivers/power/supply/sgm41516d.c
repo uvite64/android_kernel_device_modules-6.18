@@ -2991,7 +2991,7 @@ static int sgm41516d_init_psy(struct sgm41516d_info *info)
 	/* power supply register */
 	memcpy(&info->psy_desc,
 		&sgm41516d_charger_desc, sizeof(info->psy_desc));
-	info->psy_desc.name = "charger"; //dev_name(info->dev);
+	info->psy_desc.name = "primary_chg";
 
 	charger_cfg.drv_data = info;
 	charger_cfg.fwnode = dev_fwnode(info->dev);
