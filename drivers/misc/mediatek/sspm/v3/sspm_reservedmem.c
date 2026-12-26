@@ -49,13 +49,21 @@ static void sspm_reserve_memory_ioremap(struct platform_device *pdev)
 	unsigned int res_ram_start = 0;
 	unsigned int res_ram_size = 0;
 
-	/* Get reserved memory from dts if have */
+	/*
+	 * Get reserved memory from dts if have. LK fills in the start address;
+	 * bootloaders from the 5.10 era still use the underscore names.
+	 */
 	of_property_read_u32(pdev->dev.of_node, "sspm-res-ram-start",
 						 &res_ram_start);
+	if (!res_ram_start)
+		of_property_read_u32(pdev->dev.of_node, "sspm_res_ram_start",
+							 &res_ram_start);
 
 	if (res_ram_start) {
-		of_property_read_u32(pdev->dev.of_node, "sspm-res-ram-size",
-							 &res_ram_size);
+		if (of_property_read_u32(pdev->dev.of_node, "sspm-res-ram-size",
+							 &res_ram_size))
+			of_property_read_u32(pdev->dev.of_node, "sspm_res_ram_size",
+								 &res_ram_size);
 
 		sspm_mem_base_phys = (phys_addr_t)res_ram_start;
 		sspm_mem_size = (phys_addr_t)res_ram_size;
