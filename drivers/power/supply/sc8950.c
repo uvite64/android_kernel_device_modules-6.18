@@ -1444,7 +1444,7 @@ static int sc8950_charger_probe(struct i2c_client *client)
 	memcpy(&sc->psy_desc, &sc8950_psy_desc_def, sizeof(sc->psy_desc));
 	sc->psy_usb_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
 	psy_cfg.drv_data = sc;
-	psy_cfg.of_node = np;
+	psy_cfg.fwnode = dev_fwnode(sc->dev);
 	psy_cfg.supplied_to = sc8950_supplied_to;
 	psy_cfg.num_supplicants = ARRAY_SIZE(sc8950_supplied_to);
 	sc->psy = devm_power_supply_register(sc->dev, &sc->psy_desc, &psy_cfg);

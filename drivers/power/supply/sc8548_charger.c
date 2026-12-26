@@ -979,7 +979,7 @@ static int sc8548_charger_probe(struct i2c_client *client)
 	sc->psy_desc.set_property = sc8548_psy_set_prop;
 	sc->psy_desc.property_is_writeable = sc8548_psy_is_writeable;
 	psy_cfg.drv_data = sc;
-	psy_cfg.of_node = client->dev.of_node;
+	psy_cfg.fwnode = dev_fwnode(sc->dev);
 	sc->psy = devm_power_supply_register(sc->dev, &sc->psy_desc, &psy_cfg);
 	if (IS_ERR(sc->psy))
 		dev_warn(sc->dev, "failed to register power_supply: %ld\n", PTR_ERR(sc->psy));
