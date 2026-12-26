@@ -16,8 +16,8 @@ gz_main_config = {
 
 gz_tz_system_config = {
 	"local_defines": [
-		# disable TEEC-compliant APIs
-		"CONFIG_TEE=0",
+		# disable TEEC-compliant APIs, also when the TEE core is a module
+		"GZ_TZ_SYSTEM_NO_TEEC",
 	],
 	"copts": [
 	],
