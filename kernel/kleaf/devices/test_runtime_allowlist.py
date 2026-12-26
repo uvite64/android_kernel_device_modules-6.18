@@ -69,6 +69,9 @@ class RuntimeContract(unittest.TestCase):
                 )
                 self.assertEqual(actual, set(env["DEVICE_MODULES"]["s666ln"]))
                 self.assertEqual(len(actual), 327)
+                # Kleaf fails on a listed module that the config does not build.
+                outs = env["mgk_64_common_{}_modules".format(variant)]
+                self.assertNotIn("drivers/net/ethernet/microchip/lan743x.ko", outs)
                 # Each pair exports the same symbols; loading both would fail.
                 names = {m.rsplit(":", 1)[1] for m in actual}
                 for pair in (

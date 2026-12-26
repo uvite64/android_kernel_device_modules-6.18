@@ -4913,6 +4913,11 @@ def get_overlay_modules_list():
         mgk_64_kleaf_device_modules.remove("//kernel_device_modules-{}/drivers/gpu/drm/mediatek/dpc/dpc_v3:mtk_dpc_v3".format(kernel_version))
         mgk_64_kleaf_device_modules.remove("//kernel_device_modules-{}/drivers/gpu/drm/mediatek/dpc/dpc_v3:mtk_vdisp_v3".format(kernel_version))
 
+    if "devices/s666ln.config" in DEFCONFIG_OVERLAYS:
+        mgk_64_common_eng_modules.remove("drivers/net/ethernet/microchip/lan743x.ko")
+        mgk_64_common_userdebug_modules.remove("drivers/net/ethernet/microchip/lan743x.ko")
+        mgk_64_common_user_modules.remove("drivers/net/ethernet/microchip/lan743x.ko")
+
     if "7xxx.config" in DEFCONFIG_OVERLAYS:
         mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/bt/linux_v2_ce:btmtk_unify")
         mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt79xx:wlan_mt7902")
