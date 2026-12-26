@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # MTK Base + MT6789 (Helio G99) family out-of-tree module allowlist.
-# mkp.ko (MediaTek Kernel Protection) is intentionally excluded.
+# mkp.ko (MediaTek Kernel Protection) is intentionally excluded: it hooks the
+# credential vendor hooks, which the 6.18 GKI no longer has.
 
 load("@mgk_info//:kernel_version.bzl",
      "kernel_version",
@@ -36,7 +37,6 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/dma-buf/heaps:system_heap".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/dma/mediatek:mtk-cqdma".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/dma/mediatek:mtk-uart-apdma".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2:mediatek-drm".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2:mtk_disp_notify".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2:mtk_disp_sec".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/gpu/drm/mediatek/mediatek_v2:mtk_panel_ext".format(kernel_version): True,
@@ -55,7 +55,6 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/input/keyboard:mtk-pmic-keys".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/input/touchscreen/GT9886:gt9886".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/input/touchscreen/GT9896S:gt9896s".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/input/touchscreen/hxchipset:hxchipset".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/interconnect/mediatek:mmqos-common".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/interconnect/mediatek:mmqos-mt6789".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/interconnect/mediatek:mtk-emi".format(kernel_version): True,
@@ -96,10 +95,10 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/misc/mediatek/ccci_util:ccci_util_lib".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/ccmni:ccmni".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/clkbuf:clkbuf".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/misc/mediatek/cm_mgr:mtk_cm_ipi".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/cmdq/mailbox:cmdq-platform-mt6789".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/cmdq/mailbox:cmdq-sec-drv".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/cmdq/mailbox:mtk-cmdq-drv-ext".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/misc/mediatek/conn_md:conn_md_drv".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/connectivity:connadp".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/cpufreq_lite:cpudvfs".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/dcm:mt6789_dcm".format(kernel_version): True,
@@ -136,7 +135,6 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/misc/mediatek/mdp:cmdq_helper_inf".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/mdp:mdp_drv_mt6789".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/mdpm:mtk_mdpm".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/misc/mediatek/mkp:mkp".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/mm_monitor:mm-monitor-platform-mt6789".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/mmdvfs:mtk-mmdvfs-debug".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/mmp/src:mmprofile".format(kernel_version): True,
@@ -176,9 +174,6 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/misc/mediatek/ssc:mtk-ssc".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/sspm/v3:sspm_v3".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/subpmic:extdev_io_class".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/misc/mediatek/swpm/modules/debug/v1:mtk-swpm-dbg-common-v1".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/misc/mediatek/swpm:mtk-swpm".format(kernel_version): True,
-    "//kernel_device_modules-{}/drivers/misc/mediatek/swpm:mtk-swpm-perf-arm-pmu".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/task_turbo:task_turbo".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/tinysys_scmi:tinysys-scmi".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/misc/mediatek/trusted_mem:trusted_mem".format(kernel_version): True,
@@ -213,6 +208,7 @@ mt6789_soc_modules = {
     "//kernel_device_modules-{}/drivers/pinctrl/mediatek:pinctrl-mtk-common-v2_debug".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/pinctrl/mediatek:pinctrl-mtk-v2".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:adapter_class".format(kernel_version): True,
+    "//kernel_device_modules-{}/drivers/power/supply:charger_class".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:mt6358_battery".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:mt6375-battery".format(kernel_version): True,
     "//kernel_device_modules-{}/drivers/power/supply:mt6375-charger".format(kernel_version): True,

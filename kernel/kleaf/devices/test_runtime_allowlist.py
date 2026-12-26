@@ -68,7 +68,16 @@ class RuntimeContract(unittest.TestCase):
                     if "mt6789" in socs.split()
                 )
                 self.assertEqual(actual, set(env["DEVICE_MODULES"]["s666ln"]))
-                self.assertEqual(len(actual), 356)
+                self.assertEqual(len(actual), 322)
+                # Each pair exports the same symbols; loading both would fail.
+                names = {m.rsplit(":", 1)[1] for m in actual}
+                for pair in (
+                    {"charger_class", "tc_charger_class"},
+                    {"mediatek_drm_v1", "mediatek-drm"},
+                    {"mtk_cm_ipi_legacy_v1", "mtk_cm_ipi"},
+                    {"mtk-swpm-legacy", "mtk-swpm"},
+                ):
+                    self.assertEqual(len(pair & names), 1, pair)
 
     def test_wrong_package_same_basename(self):
         with self.assertRaisesRegex(ValueError, "//wrong/package:gt9916_common"):
