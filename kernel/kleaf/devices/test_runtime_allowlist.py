@@ -68,7 +68,7 @@ class RuntimeContract(unittest.TestCase):
                     if "mt6789" in socs.split()
                 )
                 self.assertEqual(actual, set(env["DEVICE_MODULES"]["s666ln"]))
-                self.assertEqual(len(actual), 322)
+                self.assertEqual(len(actual), 327)
                 # Each pair exports the same symbols; loading both would fail.
                 names = {m.rsplit(":", 1)[1] for m in actual}
                 for pair in (
