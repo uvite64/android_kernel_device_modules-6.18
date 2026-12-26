@@ -4917,6 +4917,9 @@ def get_overlay_modules_list():
         mgk_64_common_eng_modules.remove("drivers/net/ethernet/microchip/lan743x.ko")
         mgk_64_common_userdebug_modules.remove("drivers/net/ethernet/microchip/lan743x.ko")
         mgk_64_common_user_modules.remove("drivers/net/ethernet/microchip/lan743x.ko")
+        mgk_64_common_eng_modules.remove("drivers/soc/mediatek/mtk-socinfo.ko")
+        mgk_64_common_userdebug_modules.remove("drivers/soc/mediatek/mtk-socinfo.ko")
+        mgk_64_common_user_modules.remove("drivers/soc/mediatek/mtk-socinfo.ko")
 
     if "7xxx.config" in DEFCONFIG_OVERLAYS:
         mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/bt/linux_v2_ce:btmtk_unify")

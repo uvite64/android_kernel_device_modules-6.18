@@ -72,6 +72,9 @@ class RuntimeContract(unittest.TestCase):
                 # Kleaf fails on a listed module that the config does not build.
                 outs = env["mgk_64_common_{}_modules".format(variant)]
                 self.assertNotIn("drivers/net/ethernet/microchip/lan743x.ko", outs)
+                # The staging directory must not hold two modules of one name.
+                intree = {m.rsplit("/", 1)[1][:-3] for m in outs}
+                self.assertFalse(intree & {m.rsplit(":", 1)[1] for m in actual})
                 # Modules must be linked against the variants that are shipped.
                 for old, new in env["DEVICE_KO_DEPS"]["s666ln"].items():
                     self.assertNotIn(old, actual)
