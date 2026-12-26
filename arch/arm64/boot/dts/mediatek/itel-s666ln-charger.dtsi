@@ -214,6 +214,13 @@
 	temp-t0-thres = <1>;
 	temp-t0-thres-plus-x-degree = <1>;
 	temp-neg-10-thres = <2>;
+	/*
+	 * uA for: below T0, T0-T1, T1-T2, T2-T3, T3-T4, above T4. 0 is no
+	 * limit; charging is off below T0 and above T4. Values and ranges are
+	 * those stock applies in tran_chg.
+	 */
+	jeita-ibat-limit = <0 1000000 1000000 0 2000000 0>;
+	jeita-ibus-limit = <0 1500000 1500000 0 2100000 0>;
 
 	/* battery temperature protection */
 	enable-min-charge-temp;
