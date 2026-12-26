@@ -127,6 +127,7 @@
 
 	backlight {
 		led-mode = <4>;
+		led_mode = <4>;		/* read by the stock LK */
 		gate-enable = <1>;
 		pwm-config = <0 1 0 0 0>;
 		max-brightness = <4095>;
