@@ -1114,6 +1114,7 @@ int dt_get_log_store(struct mem_desc_ls *data)
 {
 	struct mem_desc_ls *sram_ls;
 	struct device_node *np_chosen, *np_logstore;
+	int len;
 
 	np_logstore = of_find_node_by_name(NULL, "logstore");
 	if (np_logstore) {
@@ -1122,19 +1123,22 @@ int dt_get_log_store(struct mem_desc_ls *data)
 	} else {
 		pr_err("log_store: can't get pmic address.\n");
 	}
+	of_node_put(np_logstore);
 
 	np_chosen = of_find_node_by_path("/chosen");
 	if (!np_chosen)
 		np_chosen = of_find_node_by_path("/chosen@0");
 
 	sram_ls = (struct mem_desc_ls *) of_get_property(np_chosen,
-			"log_store", NULL);
-	if (sram_ls) {
+			"log_store", &len);
+	if (sram_ls && len >= sizeof(*sram_ls)) {
 		pr_notice("log_store:[DT] log_store: 0x%x@0x%x\n",
 				sram_ls->addr, sram_ls->size);
 		*data = *sram_ls;
+		of_node_put(np_chosen);
 		return 1;
 	}
+	of_node_put(np_chosen);
 	return 0;
 }
 EXPORT_SYMBOL_GPL(dt_get_log_store);
@@ -1153,14 +1157,16 @@ int log_store_sram_init(void)
 #if IS_ENABLED(CONFIG_MTK_DRAM_LOG_STORE)
 	struct mem_desc_ls sram_ls = { 0 };
 
-	if (dt_get_log_store(&sram_ls))
-		pr_info("log_store: get ok, sram addr:0x%x, size:0x%x\n",
-				sram_ls.addr, sram_ls.size);
-	else
-		pr_info("log_store: get fail\n");
+	if (!dt_get_log_store(&sram_ls) || !sram_ls.addr ||
+	    sram_ls.size < CONFIG_MTK_DRAM_LOG_STORE_SIZE) {
+		pr_notice("log_store: no usable SRAM from the bootloader\n");
+		return -ENODEV;
+	}
 
 	sram_header = ioremap_wc(sram_ls.addr,
 		CONFIG_MTK_DRAM_LOG_STORE_SIZE);
+	if (!sram_header)
+		return -ENOMEM;
 	dram_curlog_header = &(sram_header->dram_curlog_header);
 #else
 	pr_notice("log_store: not Found CONFIG_MTK_DRAM_LOG_STORE!\n");
@@ -1199,8 +1205,12 @@ EXPORT_SYMBOL_GPL(log_store_sram_init);
 /* store log_store information to */
 static int __init log_store_early_init(void)
 {
+	int ret;
 
-	log_store_sram_init();
+	/* The PM and reboot notifiers of late init dereference the header. */
+	ret = log_store_sram_init();
+	if (ret)
+		return ret == -1 ? -ENODEV : ret;
 	log_store_late_init();
 
 	return 0;
