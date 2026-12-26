@@ -2273,8 +2273,13 @@ static int psy_gauge_get_property(struct power_supply *psy,
 		return 0;
 	case POWER_SUPPLY_PROP_TEMP:
 		gm = gauge->gm;
-		if (gm)
-			val->intval = gm->battery_temp * 10;
+		if (!gm)
+			return -ENODEV;
+		/*
+		 * gm->battery_temp is only refreshed by the fuel gauge daemon
+		 * and its interrupts. The charger must not depend on them.
+		 */
+		val->intval = force_get_tbat(gm, false) * 10;
 		return 0;
 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
 		if (!gauge)
