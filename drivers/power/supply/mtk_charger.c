@@ -365,6 +365,13 @@ static void mtk_charger_parse_dt(struct mtk_charger *info,
 		info->data.jeita_temp_below_t0_cv = JEITA_TEMP_BELOW_T0_CV;
 	}
 
+	of_property_read_u32_array(np, "jeita-ibat-limit",
+				   info->data.jeita_ibat_limit,
+				   ARRAY_SIZE(info->data.jeita_ibat_limit));
+	of_property_read_u32_array(np, "jeita-ibus-limit",
+				   info->data.jeita_ibus_limit,
+				   ARRAY_SIZE(info->data.jeita_ibus_limit));
+
 	if (of_property_read_u32(np, "temp_t4_thres", &val) >= 0)
 		info->data.temp_t4_thres = val;
 	else if (of_property_read_u32(np, "temp-t4-thres", &val) >= 0)

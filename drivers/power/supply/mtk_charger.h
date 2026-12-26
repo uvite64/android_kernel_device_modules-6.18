@@ -261,6 +261,9 @@ struct charger_custom_data {
 	int temp_t0_thres;
 	int temp_t0_thres_plus_x_degree;
 	int temp_neg_10_thres;
+	/* uA, indexed by enum sw_jeita_state_enum, 0: no limit */
+	u32 jeita_ibat_limit[TEMP_ABOVE_T4 + 1];
+	u32 jeita_ibus_limit[TEMP_ABOVE_T4 + 1];
 
 	/* battery temperature protection */
 	int mtk_temperature_recharge_support;

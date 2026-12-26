@@ -149,6 +149,30 @@ static bool support_fast_charging(struct mtk_charger *info)
 	return ret;
 }
 
+/* Applied last, so that PE and PD get the limits through info->setting too. */
+static void jeita_limit_current(struct mtk_charger *info,
+				struct charger_data *pdata)
+{
+	struct chg_limit_setting *setting = &info->setting;
+	int ibat = info->data.jeita_ibat_limit[info->sw_jeita.sm];
+	int ibus = info->data.jeita_ibus_limit[info->sw_jeita.sm];
+
+	if (ibat) {
+		pdata->charging_current_limit =
+			min(pdata->charging_current_limit, ibat);
+		if (setting->charging_current_limit1 == -1 ||
+		    setting->charging_current_limit1 > ibat)
+			setting->charging_current_limit1 = ibat;
+	}
+	if (ibus) {
+		pdata->input_current_limit =
+			min(pdata->input_current_limit, ibus);
+		if (setting->input_current_limit1 == -1 ||
+		    setting->input_current_limit1 > ibus)
+			setting->input_current_limit1 = ibus;
+	}
+}
+
 static bool select_charging_current_limit(struct mtk_charger *info,
 	struct chg_limit_setting *setting)
 {
@@ -356,6 +380,9 @@ static bool select_charging_current_limit(struct mtk_charger *info,
 		info->setting.input_current_limit1 == -1?
 		-1:info->setting.input_current_limit1;
 	}
+
+	if (info->enable_sw_jeita)
+		jeita_limit_current(info, pdata);
 
 	if (info->en_cts_mode)
 		chr_err("pdtest: %d, pd: %d, usb: %d, ret: %d\n",
