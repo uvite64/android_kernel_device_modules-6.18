@@ -40,7 +40,10 @@ common_v1_1_subdrvs = glob([
 common_v1_1_subdrvs_split = [
     subdrv.split("/")[-2] for subdrv in common_v1_1_subdrvs
 ]
-intersect_comm_v1_1_drvs = [item for item in common_v1_1_subdrvs_split if item in config_subdrvs]  # get intersection
+# imgsensor_isp6s is only built for S666LN: take its sensors, not the ones of
+# the reference phones.
+s666ln_subdrvs = ["s5kjn1sq03_mipi_raw"]
+intersect_comm_v1_1_drvs = [item for item in common_v1_1_subdrvs_split if item in s666ln_subdrvs]  # get intersection
 
 v1_1_subdrvs_c = [
     "common/v1_1/{}/*.c".format(p) if glob(["common/v1_1/{}/**".format(p)]) else "" for p in intersect_comm_v1_1_drvs
