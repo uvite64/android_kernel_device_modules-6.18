@@ -591,6 +591,11 @@ static int fts_dram_write_ecc(const u8 *buf, u32 len)
                            + buf[FTS_APP_INFO_OFFSET + 1]));
     pram_app_size = pram_app_size * upg->setting_nf->length_coefficient;
 
+    if ((pram_app_size > len) || (dram_size > len - pram_app_size)) {
+        FTS_ERROR("dram data(%d+%d) beyond fw(%d)", pram_app_size, dram_size, len);
+        return -EINVAL;
+    }
+
     dram_buf = buf + pram_app_size;
     FTS_INFO("dram buf length in fact:%d,offset:%d", dram_size, pram_app_size);
     /* write pram */
@@ -930,7 +935,8 @@ int fts_enter_test_environment(bool test_state)
     upg->ts_data->fw_loading = 1;
     for (i = 0; i < 3; i++) {
         FTS_INFO("fw download times:%d", i + 1);
-        ret = fts_fw_write_start(upg->fw + app_offset, upg->fw_length, true);
+        ret = fts_fw_write_start(upg->fw + app_offset,
+                                 upg->fw_length - app_offset, true);
         if (0 == ret)
             break;
     }
